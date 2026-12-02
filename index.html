@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sahifa — maktab kutubxonasi</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+    :root {
+      --paper: #f8f0df;
+      --paper-deep: #eee0c5;
+      --surface: #fffaf0;
+      --ink: #243a32;
+      --ink-muted: #66736b;
+      --leaf: #3e6654;
+      --leaf-dark: #274a3c;
+      --sun: #e5b96d;
+      --coral: #ca6a4d;
+      --line: #dfcfb4;
+      --white: #fffdf8;
+      --shadow: 0 18px 50px rgba(73, 57, 31, .12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "DM Sans", Arial, sans-serif;
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid rgba(229, 185, 109, .8);
+      outline-offset: 3px;
+    }
+
+    .shell { max-width: 1180px; margin: 0 auto; padding: 0 24px 56px; }
+    .topbar {
+      min-height: 76px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line); gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.02em; }
+    .brand-mark {
+      display: grid; place-items: center; width: 35px; height: 35px; border-radius: 50%;
+      background: var(--leaf); color: var(--paper); font-family: Georgia, serif; font-size: 22px;
+    }
+    .top-actions { display: flex; align-items: center; gap: 12px; }
+    .date { color: var(--ink-muted); font-size: .88rem; }
+    .outline-btn, .small-btn {
+      border: 1px solid var(--leaf); background: transparent; color: var(--leaf-dark); border-radius: 8px;
+      padding: 9px 14px; font-weight: 700;
+    }
+    .outline-btn:hover, .small-btn:hover { background: #e8efdf; }
+
+    .hero { display: grid; grid-template-columns: 1.25fr .75fr; gap: 40px; padding: 64px 0 48px; align-items: center; }
+    .hero h1 { font-family: "Playfair Display", Georgia, serif; font-size: clamp(2.7rem, 5vw, 5.2rem); line-height: .98; letter-spacing: -.055em; margin: 0 0 20px; max-width: 720px; }
+    .hero p { color: var(--ink-muted); font-size: 1.08rem; line-height: 1.7; max-width: 570px; margin: 0 0 27px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .primary-btn {
+      border: 0; border-radius: 8px; background: var(--leaf); color: var(--white); padding: 13px 20px;
+      font-weight: 700; box-shadow: 0 8px 0 var(--leaf-dark); transition: transform .15s, box-shadow .15s;
+    }
+    .primary-btn:hover { transform: translateY(2px); box-shadow: 0 6px 0 var(--leaf-dark); }
+    .secondary-btn { border: 0; background: transparent; color: var(--leaf-dark); padding: 13px 6px; font-weight: 700; }
+
+    .book-illustration { position: relative; height: 300px; border-radius: 140px 140px 25px 25px; background: var(--paper-deep); overflow: hidden; }
+    .sun { position: absolute; width: 155px; height: 155px; background: var(--sun); border-radius: 50%; top: 37px; right: 48px; }
+    .plant { position: absolute; bottom: 24px; right: 37px; width: 120px; height: 160px; }
+    .stem { position: absolute; height: 147px; width: 5px; background: var(--leaf); bottom: 0; left: 60px; border-radius: 9px; transform: rotate(9deg); }
+    .leaf { position: absolute; width: 49px; height: 28px; background: var(--leaf); border-radius: 49px 4px 49px 4px; }
+    .leaf.a { left: 17px; bottom: 87px; transform: rotate(-35deg); } .leaf.b { right: 0; bottom: 57px; transform: rotate(39deg) scale(.9); }
+    .leaf.c { left: 14px; bottom: 31px; transform: rotate(-42deg) scale(.8); }
+    .book-stack { position: absolute; left: 36px; bottom: 38px; width: 192px; transform: rotate(-5deg); }
+    .book { height: 37px; margin-top: -2px; border-radius: 4px 3px 3px 4px; box-shadow: inset 8px 0 rgba(255,255,255,.18), 3px 4px 0 rgba(37, 57, 48, .14); }
+    .book:nth-child(1) { width: 154px; margin-left: 19px; background: var(--coral); } .book:nth-child(2) { width: 188px; background: var(--leaf); } .book:nth-child(3) { width: 166px; margin-left: 10px; background: #d28e4c; }
+    .book::after { content: ""; display: block; height: 2px; background: rgba(255,255,255,.55); margin: 17px 14px 0; }
+
+    .content-card { background: var(--surface); border: 1px solid var(--line); border-radius: 17px; box-shadow: var(--shadow); overflow: hidden; }
+    .catalog-head { padding: 26px 28px 20px; border-bottom: 1px solid var(--line); display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+    h2 { font-family: "Playfair Display", Georgia, serif; letter-spacing: -.035em; font-size: 2rem; margin: 0 0 4px; }
+    .catalog-head p { color: var(--ink-muted); margin: 0; }
+    .search { width: min(270px, 100%); padding: 11px 14px; border: 1px solid var(--line); color: var(--ink); background: var(--white); border-radius: 8px; }
+    .book-grid { padding: 24px 27px 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .book-card { min-height: 267px; background: var(--white); border: 1px solid var(--line); border-radius: 11px; padding: 15px; display: flex; flex-direction: column; }
+    .book-card:hover { border-color: #b49c78; transform: translateY(-2px); transition: .18s; }
+    .cover { height: 112px; padding: 14px; border-radius: 7px; color: #fffdf4; display: flex; align-items: end; position: relative; overflow: hidden; font-family: "Playfair Display", Georgia, serif; font-size: 1.14rem; line-height: 1.05; }
+    .cover::before { content: ""; position: absolute; width: 118px; height: 118px; border: 2px solid rgba(255,255,255,.35); border-radius: 50%; right: -30px; top: -47px; }
+    .cover span { position: relative; max-width: 150px; }
+    .cover.green { background: #466d59; } .cover.gold { background: #be8240; } .cover.rose { background: #b95f55; } .cover.blue { background: #416c75; } .cover.plum { background: #76566a; }
+    .book-title { margin: 13px 0 3px; font-weight: 700; line-height: 1.2; }
+    .author { color: var(--ink-muted); font-size: .88rem; margin: 0; }
+    .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 14px; }
+    .availability { color: var(--leaf); font-size: .78rem; font-weight: 700; } .availability.unavailable { color: var(--coral); }
+    .small-btn { padding: 7px 10px; font-size: .82rem; }
+    .small-btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+    .how { display: grid; grid-template-columns: .86fr 2fr; gap: 30px; padding: 62px 5px 12px; align-items: start; }
+    .how p { color: var(--ink-muted); line-height: 1.65; margin-top: 8px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+    .step { padding: 18px 20px 0 0; margin-right: 20px; }
+    .step + .step { border-left: 1px solid var(--line); padding-left: 20px; }
+    .step strong { display: block; font-size: 1.2rem; margin-bottom: 7px; } .step span { font-size: .93rem; color: var(--ink-muted); line-height: 1.5; }
+
+    .modal-layer { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(30, 45, 37, .48); z-index: 5; }
+    .modal-layer.open { display: flex; }
+    .modal { background: var(--surface); border-radius: 15px; width: min(500px, 100%); box-shadow: 0 24px 80px rgba(20, 38, 29, .3); overflow: hidden; }
+    .modal-top { display: flex; justify-content: space-between; align-items: start; padding: 23px 25px 16px; border-bottom: 1px solid var(--line); }
+    .modal-top h3 { font-family: "Playfair Display", Georgia, serif; font-size: 1.8rem; margin: 0; letter-spacing: -.04em; } .modal-top p { color: var(--ink-muted); font-size: .9rem; margin: 4px 0 0; }
+    .close { border: 0; background: transparent; color: var(--ink); font-size: 28px; line-height: 1; }
+    .form { padding: 20px 25px 25px; display: grid; gap: 13px; }
+    label { display: grid; gap: 6px; color: var(--ink-muted); font-size: .88rem; font-weight: 600; }
+    input, select { border: 1px solid var(--line); background: var(--white); color: var(--ink); border-radius: 7px; padding: 11px 12px; }
+    .form .primary-btn { justify-self: start; margin-top: 4px; }
+    .message { display: none; padding: 10px 12px; background: #e6f0e2; color: var(--leaf-dark); border-radius: 7px; font-size: .9rem; } .message.show { display: block; }
+
+    .admin-area { display: none; padding-top: 46px; } .admin-area.visible { display: block; }
+    .admin-header { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-bottom: 19px; }
+    .admin-header p { margin: 4px 0 0; color: var(--ink-muted); }
+    .admin-layout { display: grid; grid-template-columns: 320px 1fr; gap: 20px; }
+    .admin-add { background: var(--leaf-dark); color: var(--white); border-radius: 14px; padding: 23px; } .admin-add h3 { font-family: "Playfair Display", Georgia, serif; font-size: 1.65rem; margin: 0 0 15px; }
+    .admin-add label { color: #d9e4d9; } .admin-add input, .admin-add select { background: rgba(255,255,255,.95); }
+    .admin-add .primary-btn { background: var(--sun); color: #28382e; box-shadow: 0 7px 0 #b98c43; }
+    .table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 610px; } th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); font-size: .91rem; } th { color: var(--ink-muted); font-weight: 700; background: #f5ead6; } tbody tr:last-child td { border-bottom: 0; }
+    .status { display: inline-block; padding: 5px 8px; border-radius: 999px; font-size: .76rem; font-weight: 700; background: #f8e4b9; color: #79541d; } .status.given { background: #dcebdc; color: #365c42; } .status.returned { background: #e8e4de; color: #5f5b55; }
+    .return-btn { border: 0; background: var(--coral); color: white; padding: 7px 10px; border-radius: 6px; font-size: .78rem; font-weight: 700; } .return-btn[disabled] { background: #d5cec3; cursor: default; }
+    .admin-empty { color: var(--ink-muted); text-align: center; padding: 34px; }
+
+    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; padding-top: 42px; } .book-illustration { height: 215px; max-width: 500px; width: 100%; } .book-grid { grid-template-columns: repeat(2, 1fr); } .how, .admin-layout { grid-template-columns: 1fr; } .steps { grid-template-columns: 1fr; gap: 17px; } .step + .step { border-left: 0; padding-left: 0; } }
+    @media (max-width: 540px) { .shell { padding: 0 16px 40px; } .topbar { min-height: 63px; } .date { display: none; } .hero h1 { font-size: 3.2rem; } .catalog-head { display: block; } .search { margin-top: 16px; width: 100%; } .book-grid { grid-template-columns: 1fr; padding: 18px; } .book-card { min-height: 235px; } .book-illustration { height: 170px; } .plant { transform: scale(.78); transform-origin: bottom right; } .book-stack { transform: scale(.78) rotate(-5deg); transform-origin: bottom left; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">S</span><span>Sahifa</span></div>
+      <div class="top-actions"><span class="date" id="today"></span><button class="outline-btn" id="adminOpen">Admin kirishi</button></div>
+    </header>
+
+    <section class="hero" id="home">
+      <div>
+        <h1>Kitobingizni maktabga kelishdan oldin band qiling.</h1>
+        <p>“Sahifa” — maktab kutubxonasi uchun oddiy rezerv tizimi. Kerakli kitobni toping, ismingiz va telefon raqamingizni yozing, kutubxonadan olib keting.</p>
+        <div class="hero-actions"><button class="primary-btn" id="browseBtn">Kitoblarni ko‘rish</button><button class="secondary-btn" id="howBtn">Qanday ishlaydi?</button></div>
+      </div>
+      <div class="book-illustration" aria-hidden="true"><div class="sun"></div><div class="book-stack"><div class="book"></div><div class="book"></div><div class="book"></div></div><div class="plant"><i class="stem"></i><i class="leaf a"></i><i class="leaf b"></i><i class="leaf c"></i></div></div>
+    </section>
+
+    <section class="content-card" id="catalog">
+      <div class="catalog-head"><div><h2>Kitoblar javoni</h2><p id="catalogSubtitle">Kutubxonadagi kitobni band qiling.</p></div><input class="search" id="search" type="search" placeholder="Nomi yoki muallif bo‘yicha izlash" aria-label="Kitoblarni izlash" /></div>
+      <div class="book-grid" id="bookGrid"></div>
+    </section>
+
+    <section class="how" id="how">
+      <div><h2>Uch qadamda</h2><p>Rezerv ma’lumoti kutubxonachi ko‘radigan ro‘yxatga tushadi.</p></div>
+      <div class="steps"><div class="step"><strong>1. Kitobni tanlang</strong><span>Katalogdan o‘zingizga kerakli kitobni toping.</span></div><div class="step"><strong>2. Ma’lumotni yozing</strong><span>Ismingiz, sinfingiz va telefon raqamingizni kiriting.</span></div><div class="step"><strong>3. Kutubxonadan oling</strong><span>Kitob ajratiladi. Kelganingizda kutubxonachi beradi.</span></div></div>
+    </section>
+
+    <section class="admin-area" id="adminArea">
+      <div class="admin-header"><div><h2>Admin panel</h2><p>Kitoblarni qo‘shing va band qilinganlarini boshqaring.</p></div><button class="outline-btn" id="logoutBtn">Chiqish</button></div>
+      <div class="admin-layout">
+        <aside class="admin-add"><h3>Yangi kitob</h3><form class="form" id="addBookForm"><label>Kitob nomi<input id="newTitle" required placeholder="Masalan, Kecha va kunduz" /></label><label>Muallif<input id="newAuthor" required placeholder="Masalan, Cho‘lpon" /></label><label>Muqova rangi<select id="newColor"><option value="green">Yashil</option><option value="gold">Oltin</option><option value="rose">Qizg‘ish</option><option value="blue">Ko‘kimtir</option><option value="plum">Binafsha</option></select></label><button class="primary-btn" type="submit">Kitobni qo‘shish</button></form></aside>
+        <div class="table-wrap"><table><thead><tr><th>O‘quvchi</th><th>Telefon / sinf</th><th>Kitob</th><th>Holati</th><th>Amal</th></tr></thead><tbody id="reservationRows"></tbody></table><div class="admin-empty" id="adminEmpty">Hali band qilingan kitoblar yo‘q.</div></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-layer" id="reservationModal" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="reservationTitle"><div class="modal-top"><div><h3 id="reservationTitle">Kitobni band qilish</h3><p id="selectedBookText"></p></div><button class="close" data-close="reservationModal" aria-label="Yopish">×</button></div><form class="form" id="reservationForm"><input type="hidden" id="selectedBookId" /><label>Ism va familiya<input id="studentName" required placeholder="Masalan, Dilnoza Karimova" /></label><label>Sinf<select id="studentClass" required><option value="">Sinfni tanlang</option><option>5-A</option><option>6-A</option><option>7-A</option><option>8-A</option><option>9-A</option><option>10-A</option><option>11-A</option></select></label><label>Telefon raqami<input id="phone" required inputmode="tel" placeholder="+998 90 123 45 67" /></label><div class="message" id="reserveMessage"></div><button class="primary-btn" type="submit">Band qilish</button></form></div></div>
+
+  <div class="modal-layer" id="loginModal" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><div class="modal-top"><div><h3 id="loginTitle">Admin kirishi</h3><p>Demo kirish: admin / kutubxona2026</p></div><button class="close" data-close="loginModal" aria-label="Yopish">×</button></div><form class="form" id="loginForm"><label>Login<input id="adminLogin" required autocomplete="username" /></label><label>Parol<input id="adminPassword" type="password" required autocomplete="current-password" /></label><div class="message" id="loginMessage"></div><button class="primary-btn" type="submit">Kirish</button></form></div></div>
+
+  <script>
+    const initialBooks = [
+      { id: 1, title: "O‘tkan kunlar", author: "Abdulla Qodiriy", color: "green" },
+      { id: 2, title: "Sariq devni minib", author: "Xudoyberdi To‘xtaboyev", color: "gold" },
+      { id: 3, title: "Shum bola", author: "G‘afur G‘ulom", color: "rose" },
+      { id: 4, title: "Alkimyogar", author: "Paulo Koelyo", color: "blue" },
+      { id: 5, title: "Kichkina shahzoda", author: "Antuan de Sent-Ekzyuperi", color: "plum" },
+      { id: 6, title: "Ikki eshik orasi", author: "O‘tkir Hoshimov", color: "green" }
+    ];
+    const storageKey = "sahifa-library-books-v1", reservationKey = "sahifa-library-reservations-v1";
+    let books = JSON.parse(localStorage.getItem(storageKey)) || initialBooks;
+    let reservations = JSON.parse(localStorage.getItem(reservationKey)) || [];
+    const $ = id => document.getElementById(id);
+    const save = () => { localStorage.setItem(storageKey, JSON.stringify(books)); localStorage.setItem(reservationKey, JSON.stringify(reservations)); };
+    const escapeHTML = str => String(str).replace(/[&<>'"]/g, char => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', "'":'&#39;', '"':'&quot;' }[char]));
+    const activeReservation = id => reservations.find(r => r.bookId === id && r.status !== "returned");
+    const renderBooks = () => {
+      const query = $("search").value.trim().toLocaleLowerCase("uz");
+      const filtered = books.filter(book => (`${book.title} ${book.author}`).toLocaleLowerCase("uz").includes(query));
+      $("catalogSubtitle").textContent = filtered.length ? `${filtered.length} ta kitob ko‘rsatilmoqda.` : "Bunday kitob topilmadi.";
+      $("bookGrid").innerHTML = filtered.map(book => {
+        const reserved = activeReservation(book.id);
+        return `<article class="book-card"><div class="cover ${book.color}"><span>${escapeHTML(book.title)}</span></div><h3 class="book-title">${escapeHTML(book.title)}</h3><p class="author">${escapeHTML(book.author)}</p><div class="card-bottom"><span class="availability ${reserved ? 'unavailable' : ''}">${reserved ? 'Hozir band' : 'Mavjud'}</span><button class="small-btn" ${reserved ? 'disabled' : ''} data-book-id="${book.id}">${reserved ? 'Band qilingan' : 'Band qilish'}</button></div></article>`;
+      }).join("");
+      document.querySelectorAll("[data-book-id]").forEach(btn => btn.addEventListener("click", () => openReservation(Number(btn.dataset.bookId))));
+    };
+    const renderReservations = () => {
+      const rows = $("reservationRows"), empty = $("adminEmpty");
+      rows.innerHTML = reservations.map(r => {
+        const book = books.find(b => b.id === r.bookId); const label = r.status === "reserved" ? "Band qilingan" : r.status === "given" ? "Berildi" : "Qaytarildi";
+        const action = r.status === "reserved" ? `<button class="return-btn" data-give="${r.id}">Berildi</button>` : r.status === "given" ? `<button class="return-btn" data-return="${r.id}">Topshirildi</button>` : `<button class="return-btn" disabled>Yakunlangan</button>`;
+        return `<tr><td><strong>${escapeHTML(r.name)}</strong></td><td>${escapeHTML(r.phone)}<br><span style="color:#66736b">${escapeHTML(r.className)} sinf</span></td><td>${escapeHTML(book?.title || "O‘chirilgan kitob")}</td><td><span class="status ${r.status}">${label}</span></td><td>${action}</td></tr>`;
+      }).join("");
+      empty.style.display = reservations.length ? "none" : "block";
+      document.querySelectorAll("[data-give]").forEach(btn => btn.addEventListener("click", () => updateStatus(Number(btn.dataset.give), "given")));
+      document.querySelectorAll("[data-return]").forEach(btn => btn.addEventListener("click", () => updateStatus(Number(btn.dataset.return), "returned")));
+    };
+    function updateStatus(id, status) { const reservation = reservations.find(r => r.id === id); if (reservation) { reservation.status = status; save(); renderBooks(); renderReservations(); } }
+    function openModal(id) { $(id).classList.add("open"); $(id).setAttribute("aria-hidden", "false"); }
+    function closeModal(id) { $(id).classList.remove("open"); $(id).setAttribute("aria-hidden", "true"); }
+    function openReservation(id) { const book = books.find(b => b.id === id); if (!book || activeReservation(id)) return; $("selectedBookId").value = id; $("selectedBookText").textContent = `${book.title} — ${book.author}`; $("reserveMessage").classList.remove("show"); $("reservationForm").reset(); $("selectedBookId").value = id; openModal("reservationModal"); $("studentName").focus(); }
+    $("reservationForm").addEventListener("submit", event => { event.preventDefault(); const bookId = Number($("selectedBookId").value); if (activeReservation(bookId)) return; reservations.unshift({ id: Date.now(), bookId, name: $("studentName").value.trim(), className: $("studentClass").value, phone: $("phone").value.trim(), status: "reserved" }); save(); renderBooks(); renderReservations(); $("reserveMessage").textContent = "Kitob muvaffaqiyatli band qilindi. Uni kutubxonadan olib ketishingiz mumkin."; $("reserveMessage").classList.add("show"); setTimeout(() => closeModal("reservationModal"), 1500); });
+    $("adminOpen").addEventListener("click", () => { $("loginMessage").classList.remove("show"); $("loginForm").reset(); openModal("loginModal"); $("adminLogin").focus(); });
+    $("loginForm").addEventListener("submit", event => { event.preventDefault(); if ($("adminLogin").value === "admin" && $("adminPassword").value === "kutubxona2026") { closeModal("loginModal"); $("adminArea").classList.add("visible"); renderReservations(); $("adminArea").scrollIntoView({ behavior: "smooth" }); } else { $("loginMessage").textContent = "Login yoki parol noto‘g‘ri."; $("loginMessage").classList.add("show"); } });
+    $("logoutBtn").addEventListener("click", () => $("adminArea").classList.remove("visible"));
+    $("addBookForm").addEventListener("submit", event => { event.preventDefault(); books.push({ id: Date.now(), title: $("newTitle").value.trim(), author: $("newAuthor").value.trim(), color: $("newColor").value }); save(); event.target.reset(); renderBooks(); });
+    $("search").addEventListener("input", renderBooks);
+    $("browseBtn").addEventListener("click", () => $("catalog").scrollIntoView({ behavior: "smooth" }));
+    $("howBtn").addEventListener("click", () => $("how").scrollIntoView({ behavior: "smooth" }));
+    document.querySelectorAll("[data-close]").forEach(button => button.addEventListener("click", () => closeModal(button.dataset.close)));
+    document.querySelectorAll(".modal-layer").forEach(layer => layer.addEventListener("click", event => { if (event.target === layer) closeModal(layer.id); }));
+    document.addEventListener("keydown", event => { if (event.key === "Escape") document.querySelectorAll(".modal-layer.open").forEach(layer => closeModal(layer.id)); });
+    $("today").textContent = new Intl.DateTimeFormat("uz-UZ", { day: "numeric", month: "long", year: "numeric" }).format(new Date());
+    renderBooks(); renderReservations();
+  </script>
+</body>
+</html>
